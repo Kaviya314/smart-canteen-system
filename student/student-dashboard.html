@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Canteen - Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #38BDF8, #1E3A8A);
+}
+
+header {
+    background: #1E3A8A;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for 6 cards */
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card:hover {
+    background: #DBEAFE;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+  <center> 
+     <h1>Welcome to SC</h1> 
+  </center>
+
+<header>
+Smart Canteen Dashboard
+</header>
+
+<div class="container">
+
+    <div class="card" onclick="goProfile()">
+        👤 Profile
+    </div>
+
+    <div class="card" onclick="goOrder()">
+        🛒 Order
+    </div>
+
+    <div class="card" onclick="goSeat()">
+        🪑 Seat Allotment
+    </div>
+
+    <div class="card" onclick="goHistory()">
+        📜 Order History
+    </div>
+
+    <!-- New Cards -->
+    <div class="card" onclick="goNotifications()">
+        🔔 Notifications
+    </div>
+
+    <div class="card" onclick="goFeedback()">
+        📝 Feedback
+    </div>
+
+</div>
+
+<script>
+
+function goProfile() {
+    alert("Profile page coming soon 😌");
+}
+
+function goOrder() {
+    window.location.href = "homepage.html";
+}
+
+function goSeat() {
+    window.location.href="seat.html";
+}
+
+function goHistory() {
+    window.location.href="orders-history.html";
+}
+
+// New functions
+function goNotifications() {
+    alert("Notifications page coming soon 🔔");
+}
+
+function goFeedback() {
+    alert("Feedback page coming soon 📝");
+}
+
+</script>
+
+</body>
+</html>
+

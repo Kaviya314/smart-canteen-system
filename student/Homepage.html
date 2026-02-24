@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Canteen</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #F8FAFC;
+}
+
+header {
+    background: linear-gradient(
+        to right,
+        #38BDF8 50%,   /* Sky Blue */
+        #1E3A8A 50%    /* Dark Blue */
+    );
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+
+    background: linear-gradient(
+        to right,
+        #38BDF8 50%,
+        #1E3A8A 50%
+    );
+}
+
+.search-container {
+    position: relative;
+    width: 70%;
+}
+
+.search-bar input {
+    width: 80%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.categories {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+.categories button {
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.categories button:hover {
+    background-color: #1E40AF;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.product-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-weight: bold;
+    color: #1E3A8A;
+}
+
+.qty-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.qty-box button {
+    background: #2563EB;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.qty-box span {
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.total-section {
+    background: #1E3A8A;
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    justify-content: space-between;  /* Left & Right split */
+    align-items: center;
+}
+
+.cart-btn {
+    background: #38BDF8;   /* Sky Blue */
+    color: #1E3A8A;        /* Dark Blue text */
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.cart-btn:hover {
+    background: #0EA5E9;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Canteen</h2>
+</header>
+
+<div class="search-bar">
+
+    <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search items...">
+    </div>
+
+    <button class="cart-btn" onclick="openCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+
+</div>
+
+<hr>
+
+<div class="categories">
+    <button>Snacks</button>
+    <button onclick="goTocooldrinks()">CoolDrink</button>
+    <button onclick="goTolunch()">Lunch</button>
+    <button>Ice Cream</button>
+    <button onclick="goTochocolates()">Chocolate</button>
+
+</div>
+
+<hr>
+
+<div class="items" id="itemList"></div>
+
+<div class="total-section">
+    <div>
+        Total: ₹ <span id="total">0</span>
+    </div>
+
+    <button class="order-btn" onclick="placeOrder()">
+        Order Now
+    </button>
+</div>
+
+<script>
+
+     function openCart() {
+    window.location.href = "cart.html";
+}
+
+
+function goTocooldrinks() {
+    window.location.href = "cooldrinks.html";
+}
+
+
+     function goTolunch() {
+    window.location.href = "lunch.html";
+}
+
+
+    function goTochocolates() {
+    window.location.href = "chocolates.html";
+}
+
+
+const snacks = [
+        {name:"Jimjam", price:10, image:"/assets/img/jimjam.jpeg"},
+    {name:"Milkybikis", price:10, image:"/assets/img/milkbikis.jpeg"},
+    {name:"Happy Happy", price:10, image:"/assets/img/happyhappy.jpeg"},
+    {name:"Five Star", price:10, image:"/assets/img/fivestar.jpeg"},
+    {name:"Dairy Milk", price:10, image:"/assets/img/dairymilk.jpeg"},
+    {name:"Perk", price:10, image:"/assets/img/perk.jpeg"},
+    {name:"Badam Milk", price:25, image:"/assets/img/badammilk.jpeg"},
+    {name:"Happy Happy (5Rs)", price:5, image:"/assets/img/happyhappy2.jpeg"},
+    {name:"Good Day", price:10, image:"/assets/img/goodday.jpeg"},
+    {name:"Crispello", price:10, image:"/assets/img/crispello.jpeg"},
+    {name:"Fuse", price:20, image:"/assets/img/fuse.jpeg"},
+    {name:"Snickers", price:30, image:"/assets/img/snickers.jpeg"},
+    {name:"Bhajji", price:10, image:"/assets/img/mirchibhajji.jpeg"},
+    {name:"Paruppu Vada", price:10, image:"/assets/img/paruppuvada.jpeg"},
+    {name:"Lays Green", price:10, image:"/assets/img/greenlays.jpeg"},
+    {name:"Lays Red", price:10, image:"/assets/img/redlays.jpeg"}
+
+];
+
+let quantities = new Array(snacks.length).fill(0);
+
+function renderItems() {
+    const container = document.getElementById("itemList");
+    container.innerHTML = "";
+
+    snacks.forEach((item, index) => {
+        container.innerHTML += `
+        <div class="card">
+
+            <img src="${item.image}" class="product-img">
+
+            <h4>${item.name}</h4>
+            <p class="price">₹${item.price}</p>
+            <div class="qty-box">
+                <button onclick="decrease(${index})">-</button>
+                <span id="qty${index}">0</span>
+                <button onclick="increase(${index})">+</button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function increase(index) {
+    quantities[index]++;
+    document.getElementById("qty"+index).innerText = quantities[index];
+    updateTotal();
+}
+
+function decrease(index) {
+    if (quantities[index] > 0) {
+        quantities[index]--;
+        document.getElementById("qty"+index).innerText = quantities[index];
+        updateTotal();
+    }
+}
+
+
+function updateTotal() {
+    let total = 0;
+    for (let i = 0; i < snacks.length; i++) {
+        total += quantities[i] * snacks[i].price;
+    }
+    document.getElementById("total").innerText = total;
+}
+
+renderItems();
+
+</script>
+
+</body>
+</html>

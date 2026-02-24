@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Canteen Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #38BDF8, #1E3A8A);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #1E3A8A;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-box button:hover {
+    background: #1E40AF;
+}
+
+.create-link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.create-link a {
+    text-decoration: none;
+    color: #2563EB;
+    font-weight: bold;
+}
+
+#createError {
+    color: red;
+    font-size: 14px;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Smart Canteen Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="createError"></p>
+
+    <div class="create-link">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </div>
+</div>
+
+<script>
+function login() {
+
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === "student" && pass === "1234") {
+
+        window.location.href = "../dashboard.html";
+
+    } else {
+        document.getElementById("createError").innerText =
+        "Invalid Username or Password";
+    }
+}
+
+function loginUser() {
+    var username = document.getElementById("username").value;
+
+    // Save username in browser
+    localStorage.setItem("loggedUser", username);
+
+    // Go to dashboard
+    window.location.href = "student-dashboard.html";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
+

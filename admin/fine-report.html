@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fine Report - Admin</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .header {
+            background: #020617;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        .summary {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    💰 Admin - Fine Report
+</div>
+
+<div class="container">
+
+    <!-- Summary Section -->
+    <div class="card">
+        <h3>Fine Summary</h3>
+        <p class="summary">Total Fines Collected: ₹850</p>
+        <p>Total Fine Cases: 12</p>
+    </div>
+
+    <!-- Fine List Section -->
+    <div class="card">
+        <h3>Fine Details</h3>
+
+        <table>
+            <tr>
+                <th>Fine ID</th>
+                <th>Student ID</th>
+                <th>Reason</th>
+                <th>Amount (₹)</th>
+                <th>Date</th>
+            </tr>
+
+            <!-- Sample Row -->
+            <tr>
+                <td>F001</td>
+                <td>21CS001</td>
+                <td>Seat Left Dirty</td>
+                <td>50</td>
+                <td>21-02-2026</td>
+            </tr>
+
+            <tr>
+                <td>F002</td>
+                <td>21CS015</td>
+                <td>Late Order Pickup</td>
+                <td>30</td>
+                <td>21-02-2026</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

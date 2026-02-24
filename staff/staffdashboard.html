@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3a8a, #38bdf8);
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .complete { background: green; color: white; }
+        .cash { background: orange; color: white; }
+        .expired { background: red; color: white; }
+        .stock { background: blue; color: white; }
+        .dirty { background: brown; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Canteen Staff Dashboard
+</div>
+
+<div class="container">
+
+    <!-- View Orders Section -->
+    <div class="card">
+        <h3>📋 View All Orders</h3>
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Student ID</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>101</td>
+                <td>21CS001</td>
+                <td>₹120</td>
+                <td>Cash</td>
+                <td>Pending</td>
+                <td>
+                    <button class="complete">Mark Completed</button>
+                    <button class="cash">Cash Received</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Expired Orders -->
+    <div class="card">
+        <h3>⏰ Expired Orders</h3>
+        <p>No expired orders currently.</p>
+        <button class="expired">Check Expired Orders</button>
+    </div>
+
+    <!-- Stock Management -->
+    <div class="card">
+        <h3>📦 Update Stock</h3>
+        <p>Chocolate - 25 available</p>
+        <button class="stock">Update Stock</button>
+    </div>
+
+    <!-- Seat Cleanliness -->
+    <div class="card">
+        <h3>🪑 Seat Cleanliness</h3>
+        <p>Seat 12 - Occupied</p>
+        <button class="dirty">Mark as Dirty</button>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Seats - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3a8a, #38bdf8);
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .seat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .available { border-left: 8px solid green; }
+        .occupied { border-left: 8px solid red; }
+        .dirty { border-left: 8px solid brown; }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .clean-btn { background: green; color: white; }
+        .dirty-btn { background: brown; color: white; }
+        .free-btn { background: blue; color: white; }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Manage Seats
+</div>
+
+<div class="container">
+
+    <div class="seat-grid">
+
+        <!-- Sample Seat 1 -->
+        <div class="seat-card available">
+            <h4>Seat 1</h4>
+            <p>Status: Available</p>
+            <button class="dirty-btn">Mark Dirty</button>
+        </div>
+
+        <!-- Sample Seat 2 -->
+        <div class="seat-card occupied">
+            <h4>Seat 2</h4>
+            <p>Status: Occupied</p>
+            <button class="dirty-btn">Mark Dirty</button>
+            <button class="free-btn">Free Seat</button>
+        </div>
+
+        <!-- Sample Seat 3 -->
+        <div class="seat-card dirty">
+            <h4>Seat 3</h4>
+            <p>Status: Dirty</p>
+            <button class="clean-btn">Mark Clean</button>
+        </div>
+
+        <!-- Add more seats as needed -->
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Stock - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3a8a, #38bdf8);
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        input {
+            width: 60px;
+            padding: 4px;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .add { background: green; color: white; }
+        .reduce { background: orange; color: white; }
+        .update { background: blue; color: white; }
+        .out { background: red; color: white; }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Manage Stock
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <table>
+            <tr>
+                <th>Item ID</th>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Update</th>
+                <th>Action</th>
+            </tr>
+
+            <!-- Sample Item -->
+            <tr>
+                <td>1</td>
+                <td>Chocolate</td>
+                <td>Snacks</td>
+                <td>20</td>
+                <td>25</td>
+                <td>
+                    <input type="number" placeholder="Qty">
+                    <button class="add">Add</button>
+                    <button class="reduce">Reduce</button>
+                </td>
+                <td>
+                    <button class="update">Update Price</button>
+                    <button class="out">Out of Stock</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

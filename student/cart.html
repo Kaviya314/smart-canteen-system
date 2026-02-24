@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #38bdf8, #1e3a8a);
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .remove { background: red; color: white; }
+        .checkout { background: green; color: white; margin-top: 15px; }
+
+        .total {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    🛒 My Cart
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+
+            <!-- Sample Row -->
+            <tr>
+                <td>Chocolate</td>
+                <td>20</td>
+                <td>2</td>
+                <td>40</td>
+                <td>
+                    <button class="remove">Remove</button>
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="total">
+            Grand Total: ₹40
+        </div>
+
+        <button class="checkout">Proceed to Payment</button>
+
+    </div>
+</div>
+
+</body>
+</html>

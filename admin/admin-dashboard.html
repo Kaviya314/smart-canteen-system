@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .header {
+            background: #020617;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        h3 {
+            margin: 10px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    👩‍💼 Admin Dashboard - Smart Canteen Control Panel
+</div>
+
+<div class="container">
+
+    <div class="card" onclick="location.href='manage-items.html'">
+        <h3>🍔 Manage Items</h3>
+        <p>Add new food items and edit prices</p>
+    </div>
+
+    <div class="card" onclick="location.href='manage-users.html'">
+        <h3>👥 Manage Users</h3>
+        <p>Add staff accounts & block students</p>
+    </div>
+
+    <div class="card" onclick="location.href='analytics.html'">
+        <h3>📊 View Revenue</h3>
+        <p>Daily revenue and sales report</p>
+    </div>
+
+    <div class="card" onclick="location.href='fine-report.html'">
+        <h3>💰 Fines Collected</h3>
+        <p>View all collected fine details</p>
+    </div>
+
+    <div class="card" onclick="location.href='manage-stock.html'">
+        <h3>📦 Stock Overview</h3>
+        <p>Monitor available stock items</p>
+    </div>
+
+    <div class="card" onclick="location.href='manage-orders.html'">
+        <h3>📋 All Orders</h3>
+        <p>View and monitor system orders</p>
+    </div>
+
+</div>
+
+<div class="footer">
+    Smart Canteen Management System | Admin Access Only
+</div>
+
+</body>
+</html>

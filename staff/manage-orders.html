@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Orders - Smart Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3a8a, #38bdf8);
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        select {
+            padding: 6px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .complete { background: green; color: white; }
+        .cash { background: orange; color: white; }
+        .refund { background: purple; color: white; }
+        .delete { background: red; color: white; }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Manage Orders
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <h3>📋 Order List</h3>
+
+        <!-- Filter Dropdown -->
+        <label>Filter by Status: </label>
+        <select>
+            <option>All</option>
+            <option>Pending</option>
+            <option>Completed</option>
+            <option>Expired</option>
+            <option>Refunded</option>
+        </select>
+
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Student ID</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <!-- Sample Row -->
+            <tr>
+                <td>101</td>
+                <td>21CS001</td>
+                <td>Chocolate x2, Coke x1</td>
+                <td>₹150</td>
+                <td>Cash</td>
+                <td>Pending</td>
+                <td>
+                    <button class="complete">Complete</button>
+                    <button class="cash">Cash Received</button>
+                    <button class="refund">Refund</button>
+                    <button class="delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

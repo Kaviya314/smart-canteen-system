@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lunch - Smart Canteen</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #F8FAFC;
+}
+
+header {
+    background: linear-gradient(135deg, #38BDF8, #1E3A8A);
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Search + Cart */
+.search-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.search-container {
+    position: relative;
+    width: 70%;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 8px 8px 8px 35px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cart-btn {
+    background: #38BDF8;
+    color: #1E3A8A;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Items */
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.product-img {
+    width: 50%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-weight: bold;
+    color: #1E3A8A;
+}
+
+.qty-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.qty-box button {
+    background: #2563EB;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.qty-box span {
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+/* Total + Order */
+.total-section {
+    background: #1E3A8A;
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-btn {
+    background: #38BDF8;
+    color: #1E3A8A;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Lunch Section </h2>
+</header>
+
+<div class="search-bar">
+
+    <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search cooldrinks..." onkeyup="searchItems()">
+    </div>
+
+    <button class="cart-btn">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+
+</div>
+
+<div class="items" id="itemList"></div>
+
+<div class="total-section">
+    <div>
+        Total: ₹ <span id="total">0</span>
+    </div>
+
+    <button class="order-btn" onclick="placeOrder()">
+        Order Now
+    </button>
+</div>
+
+<script>
+
+const lunch = [
+    {name:"Khushka", price:40, image:"/assets/img/khuska.jpeg"},
+    {name:"Parotta(one)", price:15, image:"/assets/img/parotta.jpeg"},
+    {name:"Chicken Rice", price:90, image:"/assets/img/chickenrice.jpeg"},
+
+];
+
+let quantities = new Array(lunch.length).fill(0);
+
+function renderItems(list = lunch) {
+    const container = document.getElementById("itemList");
+    container.innerHTML = "";
+
+    list.forEach((item, index) => {
+        const realIndex = lunch.indexOf(item);
+
+        container.innerHTML += `
+        <div class="card">
+            <img src="${item.image}" class="product-img">
+            <h4>${item.name}</h4>
+            <p class="price">₹${item.price}</p>
+            <div class="qty-box">
+                <button onclick="decrease(${realIndex})">-</button>
+                <span id="qty${realIndex}">${quantities[realIndex]}</span>
+                <button onclick="increase(${realIndex})">+</button>
+            </div>
+        </div>
+        `;
+    });
+}
+
+function increase(index) {
+    quantities[index]++;
+    document.getElementById("qty"+index).innerText = quantities[index];
+    updateTotal();
+}
+
+function decrease(index) {
+    if (quantities[index] > 0) {
+        quantities[index]--;
+        document.getElementById("qty"+index).innerText = quantities[index];
+        updateTotal();
+    }
+}
+
+function updateTotal() {
+    let total = 0;
+    for (let i = 0; i < lunch.length; i++) {
+        total += quantities[i] * lunch[i].price;
+    }
+    document.getElementById("total").innerText = total;
+    document.getElementById("cartCount").innerText =
+        quantities.reduce((a,b)=>a+b,0);
+}
+
+function searchItems() {
+    const value = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = lunch.filter(item =>
+        item.name.toLowerCase().includes(value)
+    );
+    renderItems(filtered);
+}
+
+function placeOrder() {
+    alert("Lunch Order Placed Successfully 🎉");
+}
+
+renderItems();
+
+</script>
+
+</body>
+</html>
+

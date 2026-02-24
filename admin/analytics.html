@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics - Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .header {
+            background: #020617;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    📊 Admin Analytics Dashboard
+</div>
+
+<div class="container">
+
+    <!-- Revenue Summary -->
+    <div class="card">
+        <h3>💰 Revenue Summary</h3>
+        <p>Total Revenue Today: ₹5,200</p>
+        <p>Total Orders Today: 85</p>
+        <p>Total Fines Collected: ₹350</p>
+    </div>
+
+    <!-- Daily Revenue Graph -->
+    <div class="card">
+        <h3>📈 Daily Revenue</h3>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <!-- Most Sold Items -->
+    <div class="card">
+        <h3>🏆 Most Sold Items</h3>
+        <canvas id="itemChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+    // Daily Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart');
+
+    new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: [1200, 1500, 900, 2000, 1800],
+                borderColor: 'blue',
+                fill: false
+            }]
+        }
+    });
+
+    // Most Sold Items Chart
+    const itemCtx = document.getElementById('itemChart');
+
+    new Chart(itemCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Chocolate', 'Coke', 'Lunch'],
+            datasets: [{
+                label: 'Quantity Sold',
+                data: [50, 30, 70],
+                backgroundColor: ['green', 'orange', 'purple']
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

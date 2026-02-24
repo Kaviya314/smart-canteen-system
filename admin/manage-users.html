@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users - Admin</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e3a8a);
+            color: white;
+        }
+
+        .header {
+            background: #020617;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        input, select {
+            padding: 6px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .add { background: green; color: white; }
+        .block { background: orange; color: white; }
+        .delete { background: red; color: white; }
+        .role { background: blue; color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    👥 Admin - Manage Users
+</div>
+
+<div class="container">
+
+    <!-- Add Staff Section -->
+    <div class="card">
+        <h3>Add Staff Account</h3>
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Staff ID">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button class="add">Create Staff</button>
+    </div>
+
+    <!-- User List Section -->
+    <div class="card">
+        <h3>All Users</h3>
+
+        <table>
+            <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            <!-- Sample Row -->
+            <tr>
+                <td>21CS001</td>
+                <td>Kaviya</td>
+                <td>Student</td>
+                <td>Active</td>
+                <td>
+                    <button class="block">Block</button>
+                    <button class="role">Change Role</button>
+                    <button class="delete">Delete</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

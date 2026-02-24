@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Booking - Smart Canteen</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #38bdf8, #1e3a8a);
+            text-align: center;
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 80px);
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .seat {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        .available {
+            background-color: green;
+        }
+
+        .booked {
+            background-color: red;
+            cursor: not-allowed;
+        }
+
+        .selected {
+            background-color: orange;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    🪑 Seat Booking
+</div>
+
+<div class="container">
+    <h3>Select Your Seat</h3>
+
+    <div class="seat-grid">
+
+        <div class="seat available" onclick="selectSeat(this)">A1</div>
+        <div class="seat available" onclick="selectSeat(this)">A2</div>
+        <div class="seat booked">A3</div>
+        <div class="seat available" onclick="selectSeat(this)">A4</div>
+        <div class="seat available" onclick="selectSeat(this)">A5</div>
+
+        <div class="seat available" onclick="selectSeat(this)">B1</div>
+        <div class="seat booked">B2</div>
+        <div class="seat available" onclick="selectSeat(this)">B3</div>
+        <div class="seat available" onclick="selectSeat(this)">B4</div>
+        <div class="seat available" onclick="selectSeat(this)">B5</div>
+
+    </div>
+
+    <button onclick="confirmSeat()">Confirm Seat</button>
+</div>
+
+<script>
+    let selectedSeat = null;
+
+    function selectSeat(seat) {
+        if (seat.classList.contains("booked")) return;
+
+        if (selectedSeat) {
+            selectedSeat.classList.remove("selected");
+            selectedSeat.classList.add("available");
+        }
+
+        seat.classList.remove("available");
+        seat.classList.add("selected");
+        selectedSeat = seat;
+    }
+
+    function confirmSeat() {
+        if (!selectedSeat) {
+            alert("Please select a seat!");
+            return;
+        }
+
+        alert("Seat " + selectedSeat.innerText + " booked successfully!");
+        selectedSeat.classList.remove("selected");
+        selectedSeat.classList.add("booked");
+        selectedSeat = null;
+    }
+</script>
+
+</body>
+</html>
